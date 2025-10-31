@@ -64,7 +64,7 @@ header {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -133,6 +133,9 @@ header .navbar ul li a:hover {
 @media (max-width: 768px) {
   #menu {
     display: block;
+    position: relative;
+    z-index: 2100; /* ensure menu icon sits above other elements */
+    padding: 6px; /* larger touch area on mobile */
   }
   header .navbar {
     position: fixed;
@@ -143,6 +146,7 @@ header .navbar ul li a:hover {
     text-align: left;
     align-items: flex-start;
     background-color: #0e0f31;
+    z-index: 2000;
   }
   header .navbar ul {
     flex-flow: column;
@@ -174,7 +178,13 @@ header .navbar ul li a:hover {
   }
   header .navbar.nav-toggle {
     right: 0;
+    z-index: 2000;
   }
+}
+
+/* Prevent body scroll when mobile nav is open */
+.nav-open, .nav-open body {
+  overflow: hidden !important;
 }
 /* hamburger icon ends */
 
@@ -1080,13 +1090,21 @@ form .button-area {
     width: 100%;
     margin-right: 2rem;
   }
+  /* Ensure submit button is tappable on small screens (avoid overlays blocking it) */
+  .contact .button-area button {
+    position: relative;
+    z-index: 2000; /* sit above fixed headers/overlays */
+    pointer-events: auto;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    touch-action: manipulation;
+  }
 }
 /* contact section media queries ends */
 /* contact section ends */
 
 /* footer section starts */
 .footer {
-  min-height: auto;
+  min-height: 0;
   padding-top: 0;
   background: rgb(0, 1, 43);
 }

@@ -14,7 +14,7 @@
     <link id='favicon' rel="shortcut icon" href="./assets/images/favicon.png" type="image/x-png">
     <title>Naveenkumar | Portfolio</title>
 </head>
-<body oncontextmenu="return false">
+<body>
 
 <!-- pre loader -->
 <!-- <div class="loader-container">
@@ -27,7 +27,7 @@
 <header>
         
 
-        <div id="menu" class="fas fa-bars"></div>
+  <div id="menu" class="fas fa-bars" role="button" aria-label="Toggle navigation" aria-expanded="false" tabindex="0"></div>
         <nav class="navbar">
             <ul>
             <li><a class="active" href="#home">Home</a></li>
@@ -592,6 +592,50 @@ The design emphasizes precision, smooth operation, and mechanical efficiency thr
         submitBtn.disabled = false;
       });
   });
+</script>
+
+<!-- Robust menu toggle for mobile (pointer-aware) -->
+<script>
+  (function(){
+    const menu = document.getElementById('menu');
+    const navbar = document.querySelector('header .navbar');
+    function setAria(expanded){
+      if(menu) menu.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      if(expanded) document.documentElement.classList.add('nav-open');
+      else document.documentElement.classList.remove('nav-open');
+    }
+
+    function toggleNav(){
+      if(!menu || !navbar) return;
+      menu.classList.toggle('fa-times');
+      navbar.classList.toggle('nav-toggle');
+      setAria(menu.classList.contains('fa-times'));
+    }
+
+    function onKey(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        toggleNav();
+      }
+    }
+
+    if(window.PointerEvent){
+      menu && menu.addEventListener('pointerdown', toggleNav);
+    } else {
+      menu && menu.addEventListener('click', toggleNav);
+      menu && menu.addEventListener('touchend', toggleNav);
+    }
+    menu && menu.addEventListener('keydown', onKey);
+
+    // Close nav when a link is clicked (use event delegation)
+    navbar && navbar.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        if(navbar.classList.contains('nav-toggle')){
+          toggleNav();
+        }
+      }
+    });
+  })();
 </script>
 
 
